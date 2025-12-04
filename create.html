@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Fase</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        .form-group label {
+            font-weight: bold;
+        }
+
+        .custom-control-label {
+            cursor: pointer;
+        }
+
+        .nav-tabs .nav-link.active {
+            font-weight: bold;
+            border-top: 3px solid #007bff;
+        }
+
+        .badge-counter {
+            background-color: #ffc107;
+            color: #212529;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .criteria-input {
+            width: 60px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid mt-1">
+
+        <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="dados-tab" data-toggle="tab" href="#dados" role="tab"
+                    aria-controls="dados" aria-selected="true">Dados da Fase</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="legendas-tab" data-toggle="tab" href="#legendas" role="tab"
+                    aria-controls="legendas" aria-selected="false">Legendas</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="times-tab" data-toggle="tab" href="#times" role="tab" aria-controls="times"
+                    aria-selected="false">Times</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="classificacao-tab" data-toggle="tab" href="#classificacao" role="tab"
+                    aria-controls="classificacao" aria-selected="false">Classificação</a>
+            </li>
+        </ul>
+        <form id="faseForm">
+            <input type="hidden" id="id">
+            <div class="tab-content" id="myTabContent">
+                <!-- Dados da Fase Tab -->
+                <div class="tab-pane fade show active" id="dados" role="tabpanel" aria-labelledby="dados-tab">
+                    <div class="form-row align-items-center mb-3">
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Fase</span>
+                                </div>
+                                <select class="form-control" id="fase" required>
+                                    <option value="">Selecione a fase</option>
+                                    <option value="Primeira Fase">Primeira Fase</option>
+                                    <option value="Segunda Fase">Segunda Fase</option>
+                                    <option value="Oitavas de Final">Oitavas de Final</option>
+                                    <option value="Quartas de Final">Quartas de Final</option>
+                                    <option value="Semi Final">Semi Final</option>
+                                    <option value="Final">Final</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="faseAtual">
+                                <label class="custom-control-label" for="faseAtual"
+                                    style="color: #17a2b8; font-weight: bold;">Fase atual?</label>
+                            </div>
+                        </div>
+                        <div class="col-md-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="mataMata">
+                                <label class="custom-control-label" for="mataMata"
+                                    style="color: #17a2b8; font-weight: bold;">mata-mata?</label>
+                            </div>
+                        </div>
+                        <div class="col-md-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="chkClassificacao">
+                                <label class="custom-control-label" for="chkClassificacao"
+                                    style="color: #17a2b8; font-weight: bold;">Classificação?</label>
+                            </div>
+                        </div>
+                        <div class="col-md-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="classificacaoGrupo"
+                                    onchange="toggleGroupFields()">
+                                <label class="custom-control-label" for="classificacaoGrupo"
+                                    style="color: #17a2b8; font-weight: bold;">Classificação por grupo?</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row align-items-center mb-4">
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="color: #17a2b8;">Rodadas na fase</span>
+                                </div>
+                                <input type="number" class="form-control" id="rodadasNaFase" placeholder="Rodadas">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="color: #17a2b8;">Rodada atual</span>
+                                </div>
+                                <input type="number" class="form-control" id="rodadaAtual" placeholder="atual">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="color: #17a2b8;">Nome da copa/taça</span>
+                                </div>
+                                <input type="text" class="form-control" id="nomeCopa">
+                            </div>
+                        </div>
+                        <div class="col-md-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="inativo">
+                                <label class="custom-control-label" for="inativo"
+                                    style="color: #17a2b8; font-weight: bold;">Inativo</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legendas Tab -->
+                <div class="tab-pane fade" id="legendas" role="tabpanel" aria-labelledby="legendas-tab">
+                    <div class="card p-3 mb-3">
+                        <div class="form-row align-items-center">
+                            <div class="col-md-3">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="color: #17a2b8;">De</span>
+                                    </div>
+                                    <input type="number" class="form-control" id="legendaDe"
+                                        placeholder="Posição inicial">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="color: #17a2b8;">Até</span>
+                                    </div>
+                                    <input type="number" class="form-control" id="legendaAte"
+                                        placeholder="Posição final">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="color: #17a2b8;">Nova Legenda</span>
+                                    </div>
+                                    <input type="text" class="form-control" id="legendaNome" placeholder="Legenda">
+                                </div>
+                            </div>
+                            <div class="col-md-2 text-right">
+                                <button type="button" class="btn btn-success" onclick="addLegenda()">Adicionar
+                                    legenda</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered table-striped table-dark">
+                        <thead>
+                            <tr>
+                                <th>Legenda</th>
+                                <th>De</th>
+                                <th>Até</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="legendasTableBody">
+                            <!-- Legendas will be rendered here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Times Tab -->
+                <div class="tab-pane fade" id="times" role="tabpanel" aria-labelledby="times-tab">
+                    <div class="text-center mb-3">
+                        <span class="badge-counter" id="totalTimesBadge">Total de times: 0</span>
+                    </div>
+
+                    <div class="card p-3 mb-3">
+                        <div class="form-row align-items-center">
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="color: #17a2b8;">Time</span>
+                                    </div>
+                                    <input type="text" class="form-control" id="timeNome" placeholder="Nome do time"
+                                        list="timesList">
+                                    <datalist id="timesList">
+                                        <option value="Flamengo">
+                                        <option value="Vasco">
+                                        <option value="Botafogo">
+                                        <option value="Fluminense">
+                                        <option value="Corinthians">
+                                        <option value="Palmeiras">
+                                        <option value="São Paulo">
+                                        <option value="Santos">
+                                    </datalist>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-success" type="button"><i
+                                                class="fas fa-search"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="color: #17a2b8;">Pontuação inicial</span>
+                                    </div>
+                                    <input type="number" class="form-control" id="timePontos" value="0">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="color: #17a2b8;">Grupo</span>
+                                    </div>
+                                    <input type="text" class="form-control" id="timeGrupo" disabled>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="color: #17a2b8;">Ordenação Grupo</span>
+                                    </div>
+                                    <input type="number" class="form-control" id="timeOrdem" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12 text-center">
+                                <button type="button" class="btn btn-success" onclick="addTime()">Adicionar
+                                    time</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-md-auto">
+                            <label>Show <select
+                                    class="custom-select custom-select-sm form-control form-control-sm d-inline-block w-auto">
+                                    <option value="100">100</option>
+                                </select> entries</label>
+                        </div>
+                        <div class="col-md ml-auto text-right">
+                            <label>Search: <input type="search"
+                                    class="form-control form-control-sm d-inline-block w-auto" placeholder=""></label>
+                            <button class="btn btn-outline-info btn-sm ml-2">Filtrar por Grupo</button>
+                            <select class="custom-select custom-select-sm d-inline-block w-auto ml-1">
+                                <option>Todos</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Time</th>
+                                <th>Grupo</th>
+                                <th>Pontos</th>
+                                <th>Editar</th>
+                                <th>Remover</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timesTableBody">
+                            <!-- Times will be rendered here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Classificação Tab -->
+                <div class="tab-pane fade" id="classificacao" role="tabpanel" aria-labelledby="classificacao-tab">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h5><i class="fas fa-trophy"></i> Critérios de Desempate</h5>
+                            <small class="text-muted">Instruções: Informe números únicos de 1 a 8 para definir a ordem
+                                de prioridade dos critérios. O SQL ORDER BY será gerado automaticamente. Clique em um
+                                campo vazio para auto-preenchimento do próximo número disponível.</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" style="width: 250px;">Mais Pontos</span>
+                                        </div>
+                                        <input type="number" class="form-control criteria-input" id="crit_points"
+                                            onclick="autoFillCriteria(this)">
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" style="width: 250px;">Mais Vitórias no
+                                                Geral</span>
+                                        </div>
+                                        <input type="number" class="form-control criteria-input" id="crit_wins"
+                                            onclick="autoFillCriteria(this)">
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" style="width: 250px;">Maior Saldo de
+                                                Gols</span>
+                                        </div>
+                                        <input type="number" class="form-control criteria-input"
+                                            id="crit_goalsDifference" onclick="autoFillCriteria(this)">
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" style="width: 250px;">Mais Gols Pró</span>
+                                        </div>
+                                        <input type="number" class="form-control criteria-input" id="crit_goalsFor"
+                                            onclick="autoFillCriteria(this)">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" style="width: 300px;">Menor Quantidade de
+                                                Cartões Vermelhos</span>
+                                        </div>
+                                        <input type="number" class="form-control criteria-input" id="crit_redCards"
+                                            onclick="autoFillCriteria(this)">
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" style="width: 300px;">Menor Quantidade de
+                                                Cartões Amarelos</span>
+                                        </div>
+                                        <input type="number" class="form-control criteria-input" id="crit_yellowCards"
+                                            onclick="autoFillCriteria(this)">
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" style="width: 300px;">Mais Vitórias como
+                                                Mandante</span>
+                                        </div>
+                                        <input type="number" class="form-control criteria-input" id="crit_homeWins"
+                                            onclick="autoFillCriteria(this)">
+                                    </div>
+                                    <div class="input-group mb-3">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" style="width: 300px;">Mais Vitórias como
+                                                Visitante</span>
+                                        </div>
+                                        <input type="number" class="form-control criteria-input" id="crit_awayWins"
+                                            onclick="autoFillCriteria(this)">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sqlOrderBy" class="font-weight-bold">SQL Ranking Order By</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">SQL Ranking Order By</span>
+                                    </div>
+                                    <textarea class="form-control" id="sqlOrderBy" rows="2" readonly></textarea>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-secondary" type="button"
+                                            onclick="generateSql()"><i class="fas fa-sync-alt"></i></button>
+                                    </div>
+                                </div>
+                                <small class="text-muted">Este campo é gerado automaticamente baseado nos números de
+                                    prioridade acima.</small>
+                            </div>
+
+                            <button type="button" class="btn btn-primary" onclick="generateSql()"><i
+                                    class="fas fa-cloud-upload-alt"></i> Calcular classificação</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mt-4">
+                <button type="submit" class="btn btn-success">Salvar</button>
+                <a href="index.html" class="btn btn-secondary">Voltar</a>
+            </div>
+        </form>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Mock Data and LocalStorage Logic
+        const getPhases = () => JSON.parse(localStorage.getItem('phases')) || [];
+        const savePhases = (phases) => localStorage.setItem('phases', JSON.stringify(phases));
+        const getDraft = () => JSON.parse(localStorage.getItem('phase_draft'));
+        const saveDraftData = (data) => localStorage.setItem('phase_draft', JSON.stringify(data));
+        const clearDraft = () => localStorage.removeItem('phase_draft');
+
+        let currentLegendas = [];
+        let currentTimes = [];
+        let editingTimeIndex = -1;
+
+        // Classification Logic Map (Moved to top to avoid ReferenceError)
+        const criteriaMap = {
+            'crit_points': 'points',
+            'crit_wins': 'wins',
+            'crit_goalsDifference': 'goalsDifference',
+            'crit_goalsFor': 'goalsFor',
+            'crit_redCards': 'redCards',
+            'crit_yellowCards': 'yellowCards',
+            'crit_homeWins': 'homeWins',
+            'crit_awayWins': 'awayWins'
+        };
+
+        // Load data if ID is present
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+
+        function loadFormFromData(data) {
+            if (data.fase) document.getElementById('fase').value = data.fase;
+            if (data.faseAtual !== undefined) document.getElementById('faseAtual').checked = data.faseAtual;
+            if (data.mataMata !== undefined) document.getElementById('mataMata').checked = data.mataMata;
+            if (data.classificacao !== undefined) document.getElementById('chkClassificacao').checked = data.classificacao;
+            if (data.classificacaoGrupo !== undefined) document.getElementById('classificacaoGrupo').checked = data.classificacaoGrupo;
+            if (data.rodadasNaFase) document.getElementById('rodadasNaFase').value = data.rodadasNaFase;
+            if (data.rodadaAtual) document.getElementById('rodadaAtual').value = data.rodadaAtual;
+            if (data.nomeCopa) document.getElementById('nomeCopa').value = data.nomeCopa;
+            if (data.inativo !== undefined) document.getElementById('inativo').checked = data.inativo;
+
+            if (data.legendas) {
+                currentLegendas = data.legendas;
+                renderLegendas();
+            }
+            if (data.times) {
+                currentTimes = data.times;
+                renderTimes();
+            }
+            if (data.criteria) {
+                loadCriteria(data.criteria);
+            }
+            toggleGroupFields();
+        }
+
+        if (id) {
+            const phases = getPhases();
+            const phase = phases.find(p => p.id == id);
+            if (phase) {
+                document.getElementById('id').value = phase.id;
+                loadFormFromData(phase);
+            }
+        } else {
+            // Check for draft
+            const draft = getDraft();
+            if (draft) {
+                loadFormFromData(draft);
+            }
+        }
+
+        // Save Draft Logic
+        function saveDraft() {
+            if (document.getElementById('id').value) return; // Skip draft for existing items being edited
+
+            const draftData = {
+                fase: document.getElementById('fase').value,
+                faseAtual: document.getElementById('faseAtual').checked,
+                mataMata: document.getElementById('mataMata').checked,
+                classificacao: document.getElementById('chkClassificacao').checked,
+                classificacaoGrupo: document.getElementById('classificacaoGrupo').checked,
+                rodadasNaFase: document.getElementById('rodadasNaFase').value,
+                rodadaAtual: document.getElementById('rodadaAtual').value,
+                nomeCopa: document.getElementById('nomeCopa').value,
+                inativo: document.getElementById('inativo').checked,
+                legendas: currentLegendas,
+                times: currentTimes,
+                criteria: getCriteriaData()
+            };
+            saveDraftData(draftData);
+        }
+
+        // Attach draft listeners
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('change', saveDraft);
+            input.addEventListener('input', saveDraft); // For text inputs
+        });
+
+        // Toggle Group Fields
+        function toggleGroupFields() {
+            const isGroupClassification = document.getElementById('classificacaoGrupo').checked;
+            document.getElementById('timeGrupo').disabled = !isGroupClassification;
+            document.getElementById('timeOrdem').disabled = !isGroupClassification;
+            saveDraft();
+        }
+
+        // Legendas Logic
+        function addLegenda() {
+            const de = document.getElementById('legendaDe').value;
+            const ate = document.getElementById('legendaAte').value;
+            const nome = document.getElementById('legendaNome').value;
+
+            if (de && ate && nome) {
+                currentLegendas.push({ de, ate, nome });
+                renderLegendas();
+                saveDraft();
+
+                // Clear inputs
+                document.getElementById('legendaDe').value = '';
+                document.getElementById('legendaAte').value = '';
+                document.getElementById('legendaNome').value = '';
+            } else {
+                alert('Preencha todos os campos da legenda.');
+            }
+        }
+
+        function removeLegenda(index) {
+            currentLegendas.splice(index, 1);
+            renderLegendas();
+            saveDraft();
+        }
+
+        function renderLegendas() {
+            const tbody = document.getElementById('legendasTableBody');
+            tbody.innerHTML = '';
+            currentLegendas.forEach((legenda, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                <td>${legenda.nome}</td>
+                <td>${legenda.de}</td>
+                <td>${legenda.ate}</td>
+                <td>
+                    <button type="button" class="btn btn-warning btn-sm" onclick="editLegenda(${index})">Editar</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="removeLegenda(${index})">Remover</button>
+                </td>
+            `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function editLegenda(index) {
+            const legenda = currentLegendas[index];
+            document.getElementById('legendaDe').value = legenda.de;
+            document.getElementById('legendaAte').value = legenda.ate;
+            document.getElementById('legendaNome').value = legenda.nome;
+            removeLegenda(index); // Remove to re-add on save
+        }
+
+        // Times Logic
+        function addTime() {
+            const nome = document.getElementById('timeNome').value;
+            const pontos = document.getElementById('timePontos').value;
+            const grupo = document.getElementById('timeGrupo').value;
+            const ordem = document.getElementById('timeOrdem').value;
+
+            if (nome) {
+                const newTime = {
+                    id: Date.now().toString().slice(-5), // Simple mock ID
+                    nome,
+                    pontos,
+                    grupo: document.getElementById('classificacaoGrupo').checked ? grupo : '',
+                    ordem: document.getElementById('classificacaoGrupo').checked ? ordem : ''
+                };
+                currentTimes.push(newTime);
+                renderTimes();
+                saveDraft();
+
+                // Clear inputs
+                document.getElementById('timeNome').value = '';
+                document.getElementById('timePontos').value = '0';
+                document.getElementById('timeGrupo').value = '';
+                document.getElementById('timeOrdem').value = '';
+            } else {
+                alert('Preencha o nome do time.');
+            }
+        }
+
+        function removeTime(index) {
+            currentTimes.splice(index, 1);
+            renderTimes();
+            saveDraft();
+        }
+
+        function renderTimes() {
+            const tbody = document.getElementById('timesTableBody');
+            tbody.innerHTML = '';
+            document.getElementById('totalTimesBadge').textContent = `Total de times: ${currentTimes.length}`;
+
+            currentTimes.forEach((time, index) => {
+                const tr = document.createElement('tr');
+
+                if (index === editingTimeIndex) {
+                    tr.innerHTML = `
+                        <td>${time.id}</td>
+                        <td><input type="text" class="form-control form-control-sm" id="editNome" value="${time.nome}" list="timesList"></td>
+                        <td><input type="text" class="form-control form-control-sm" id="editGrupo" value="${time.grupo || ''}" ${document.getElementById('classificacaoGrupo').checked ? '' : 'disabled'}></td>
+                        <td><input type="number" class="form-control form-control-sm" id="editPontos" value="${time.pontos}"></td>
+                        <td><button type="button" class="btn btn-success btn-sm" onclick="saveTime(${index})">Salvar</button></td>
+                        <td><button type="button" class="btn btn-secondary btn-sm" onclick="cancelEdit()">Cancelar</button></td>
+                    `;
+                } else {
+                    tr.innerHTML = `
+                        <td>${time.id}</td>
+                        <td>${time.nome}</td>
+                        <td>${time.grupo || '-'}</td>
+                        <td>${time.pontos}</td>
+                        <td><button type="button" class="btn btn-warning btn-sm" onclick="editTime(${index})">Editar</button></td>
+                        <td><button type="button" class="btn btn-danger btn-sm" onclick="removeTime(${index})">Remover</button></td>
+                    `;
+                }
+                tbody.appendChild(tr);
+            });
+        }
+
+        function editTime(index) {
+            editingTimeIndex = index;
+            renderTimes();
+        }
+
+        function cancelEdit() {
+            editingTimeIndex = -1;
+            renderTimes();
+        }
+
+        function saveTime(index) {
+            const nome = document.getElementById('editNome').value;
+            const grupo = document.getElementById('editGrupo').value;
+            const pontos = document.getElementById('editPontos').value;
+
+            if (nome) {
+                currentTimes[index].nome = nome;
+                currentTimes[index].grupo = grupo;
+                currentTimes[index].pontos = pontos;
+                editingTimeIndex = -1;
+                renderTimes();
+                saveDraft();
+            } else {
+                alert('O nome do time é obrigatório.');
+            }
+        }
+
+        function autoFillCriteria(input) {
+            if (!input.value) {
+                const inputs = document.querySelectorAll('.criteria-input');
+                let max = 0;
+                inputs.forEach(i => {
+                    if (i.value) max = Math.max(max, parseInt(i.value));
+                });
+                if (max < 8) {
+                    input.value = max + 1;
+                    generateSql();
+                    saveDraft();
+                }
+            }
+        }
+
+        function generateSql() {
+            const inputs = Array.from(document.querySelectorAll('.criteria-input'));
+            const activeCriteria = inputs
+                .filter(i => i.value)
+                .map(i => ({ id: i.id, priority: parseInt(i.value) }))
+                .sort((a, b) => a.priority - b.priority);
+
+            const sqlParts = activeCriteria.map(c => {
+                const column = criteriaMap[c.id];
+                if (column === 'redCards' || column === 'yellowCards') {
+                    return `${column} asc`;
+                }
+                return `${column} desc`;
+            });
+
+            document.getElementById('sqlOrderBy').value = sqlParts.join(', ');
+            saveDraft();
+        }
+
+        function loadCriteria(criteria) {
+            if (!criteria) return;
+            for (const [key, value] of Object.entries(criteria)) {
+                if (document.getElementById(key)) {
+                    document.getElementById(key).value = value;
+                }
+            }
+            generateSql();
+        }
+
+        function getCriteriaData() {
+            const data = {};
+            document.querySelectorAll('.criteria-input').forEach(i => {
+                if (i.value) data[i.id] = i.value;
+            });
+            return data;
+        }
+
+        // Save Logic
+        document.getElementById('faseForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const phases = getPhases();
+            const newPhase = {
+                id: document.getElementById('id').value || Date.now().toString(),
+                fase: document.getElementById('fase').value,
+                faseAtual: document.getElementById('faseAtual').checked,
+                mataMata: document.getElementById('mataMata').checked,
+                classificacao: document.getElementById('chkClassificacao').checked,
+                classificacaoGrupo: document.getElementById('classificacaoGrupo').checked,
+                rodadasNaFase: document.getElementById('rodadasNaFase').value,
+                rodadaAtual: document.getElementById('rodadaAtual').value,
+                nomeCopa: document.getElementById('nomeCopa').value,
+                inativo: document.getElementById('inativo').checked,
+                legendas: currentLegendas,
+                times: currentTimes,
+                criteria: getCriteriaData()
+            };
+
+            if (document.getElementById('id').value) {
+                const index = phases.findIndex(p => p.id == newPhase.id);
+                if (index !== -1) {
+                    phases[index] = newPhase;
+                }
+            } else {
+                phases.push(newPhase);
+            }
+
+            savePhases(phases);
+            clearDraft(); // Clear draft on successful save
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>

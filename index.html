@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Bootstrap Example</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="container-fluid">
+
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" data-toggle="tab" href="#home">Formulário</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#menu1">Fases</a>
+            </li>
+
+        </ul>
+
+        <!-- Tab panes -->
+        <div class="tab-content">
+            <div id="home" class="container-fluid tab-pane active"><br>
+                <form id="championshipForm">
+                    <div class="form-row mb-3">
+                        <div class="col-md-2">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">ID</span>
+                                </div>
+                                <input type="text" class="form-control" id="id" readonly placeholder="Auto">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Tipo</span>
+                                </div>
+                                <select class="form-control" id="tipo">
+                                    <option value="Premier League">Premier League</option>
+                                    <option value="Brasileirão">Brasileirão</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-auto d-flex align-items-center">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="ativo" checked>
+                                <label class="custom-control-label text-info font-weight-bold" for="ativo">Ativo</label>
+                            </div>
+                        </div>
+                        <div class="col-md-auto d-flex align-items-center">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="coletarXG">
+                                <label class="custom-control-label text-info font-weight-bold" for="coletarXG">Coletar
+                                    XG</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Nome</span>
+                                </div>
+                                <input type="text" class="form-control" id="nome">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Nome curto</span>
+                                </div>
+                                <input type="text" class="form-control" id="nomeCurto">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row mb-3">
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Temporada</span>
+                                </div>
+                                <input type="text" class="form-control" id="temporada" placeholder="2025/2026">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Tipo de coleta</span>
+                                </div>
+                                <select class="form-control" id="tipoColeta">
+                                    <option value="Estatística total">Estatística total</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Categoria</span>
+                                </div>
+                                <select class="form-control" id="categoria1">
+                                    <option value="Nacional">Nacional</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row mb-3">
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Pais</span>
+                                </div>
+                                <input type="text" class="form-control" id="pais" placeholder="Inglaterra">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Logo</span>
+                                </div>
+                                <input type="text" class="form-control" id="logo">
+                                <div class="input-group-append">
+                                    <button class="btn btn-secondary" type="button">Browse</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row mb-3">
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Id SDE</span>
+                                </div>
+                                <input type="text" class="form-control" id="idSde">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Id SDE edição</span>
+                                </div>
+                                <input type="text" class="form-control" id="idSdeEdicao">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Categoria</span>
+                                </div>
+                                <select class="form-control" id="categoria2">
+                                    <option value="Profissional">Profissional</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row mb-3">
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Slug campeonato</span>
+                                </div>
+                                <input type="text" class="form-control" id="slugCampeonato">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text text-info font-weight-bold">Slug edição</span>
+                                </div>
+                                <input type="text" class="form-control" id="slugEdicao">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-success">Salvar</button>
+                        <button type="button" class="btn btn-secondary" onclick="clearForm()">Limpar</button>
+                    </div>
+                </form>
+
+                <hr>
+
+                <h4 class="mb-3">Campeonatos Cadastrados</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped" id="championshipsTable">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Temporada</th>
+                                <th>Ativo</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows will be populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <script>
+                    const getChampionships = () => JSON.parse(localStorage.getItem('championships')) || [];
+                    const saveChampionships = (data) => localStorage.setItem('championships', JSON.stringify(data));
+
+                    function renderChampionships() {
+                        const tbody = document.querySelector('#championshipsTable tbody');
+                        tbody.innerHTML = '';
+                        const championships = getChampionships();
+
+                        championships.forEach(c => {
+                            const tr = document.createElement('tr');
+                            tr.innerHTML = `
+                                <td>${c.id}</td>
+                                <td>${c.nome}</td>
+                                <td>${c.temporada}</td>
+                                <td>${c.ativo ? 'Sim' : 'Não'}</td>
+                                <td>
+                                    <button class="btn btn-warning btn-sm" onclick="editChampionship('${c.id}')">Editar</button>
+                                    <button class="btn btn-danger btn-sm" onclick="deleteChampionship('${c.id}')">Remover</button>
+                                </td>
+                            `;
+                            tbody.appendChild(tr);
+                        });
+                    }
+
+                    function clearForm() {
+                        document.getElementById('championshipForm').reset();
+                        document.getElementById('id').value = '';
+                    }
+
+                    function editChampionship(id) {
+                        const championships = getChampionships();
+                        const c = championships.find(item => item.id == id);
+                        if (c) {
+                            document.getElementById('id').value = c.id;
+                            document.getElementById('tipo').value = c.tipo;
+                            document.getElementById('ativo').checked = c.ativo;
+                            document.getElementById('coletarXG').checked = c.coletarXG;
+                            document.getElementById('nome').value = c.nome;
+                            document.getElementById('nomeCurto').value = c.nomeCurto;
+                            document.getElementById('temporada').value = c.temporada;
+                            document.getElementById('tipoColeta').value = c.tipoColeta;
+                            document.getElementById('categoria1').value = c.categoria1;
+                            document.getElementById('pais').value = c.pais;
+                            document.getElementById('logo').value = c.logo;
+                            document.getElementById('idSde').value = c.idSde;
+                            document.getElementById('idSdeEdicao').value = c.idSdeEdicao;
+                            document.getElementById('categoria2').value = c.categoria2;
+                            document.getElementById('slugCampeonato').value = c.slugCampeonato;
+                            document.getElementById('slugEdicao').value = c.slugEdicao;
+                        }
+                    }
+
+                    function deleteChampionship(id) {
+                        if (confirm('Tem certeza que deseja remover este campeonato?')) {
+                            let championships = getChampionships();
+                            championships = championships.filter(c => c.id != id);
+                            saveChampionships(championships);
+                            renderChampionships();
+                        }
+                    }
+
+                    document.getElementById('championshipForm').addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        const championships = getChampionships();
+                        const id = document.getElementById('id').value || Date.now().toString();
+
+                        const newChampionship = {
+                            id,
+                            tipo: document.getElementById('tipo').value,
+                            ativo: document.getElementById('ativo').checked,
+                            coletarXG: document.getElementById('coletarXG').checked,
+                            nome: document.getElementById('nome').value,
+                            nomeCurto: document.getElementById('nomeCurto').value,
+                            temporada: document.getElementById('temporada').value,
+                            tipoColeta: document.getElementById('tipoColeta').value,
+                            categoria1: document.getElementById('categoria1').value,
+                            pais: document.getElementById('pais').value,
+                            logo: document.getElementById('logo').value,
+                            idSde: document.getElementById('idSde').value,
+                            idSdeEdicao: document.getElementById('idSdeEdicao').value,
+                            categoria2: document.getElementById('categoria2').value,
+                            slugCampeonato: document.getElementById('slugCampeonato').value,
+                            slugEdicao: document.getElementById('slugEdicao').value
+                        };
+
+                        const index = championships.findIndex(c => c.id == id);
+                        if (index !== -1) {
+                            championships[index] = newChampionship;
+                        } else {
+                            championships.push(newChampionship);
+                        }
+
+                        saveChampionships(championships);
+                        renderChampionships();
+                        clearForm();
+                    });
+
+                    // Initial render
+                    renderChampionships();
+                </script>
+            </div>
+            <div id="menu1" class="container-fluid tab-pane fade"><br>
+                <iframe src="classificacao.html" style="width: 100%; height: 600px; border: none;"></iframe>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
